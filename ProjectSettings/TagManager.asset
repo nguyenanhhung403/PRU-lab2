@@ -38,11 +38,11 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: BG
-    uniqueID: 391836857
-    locked: 0
   - name: Ground
     uniqueID: 2972612905
+    locked: 0
+  - name: BG
+    uniqueID: 391836857
     locked: 0
   - name: ForeGround
     uniqueID: 1997890631
