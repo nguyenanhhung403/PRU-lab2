@@ -12,8 +12,8 @@ TagManager:
   - Water
   - UI
   - Ground
-  - 
-  - 
+  - ForeGround
+  - BG
   - 
   - 
   - 
@@ -41,14 +41,14 @@ TagManager:
   - name: BG
     uniqueID: 391836857
     locked: 0
-  - name: Default
-    uniqueID: 0
-    locked: 0
   - name: Ground
     uniqueID: 2972612905
     locked: 0
   - name: ForeGround
     uniqueID: 1997890631
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
   - name: Player
     uniqueID: 94465191
