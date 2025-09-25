@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Cinemachine;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
@@ -10,6 +11,8 @@ public class PlayerController : MonoBehaviour
     [Header("Kiểm tra mặt đất")]
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
+
+    [SerializeField] private CinemachineCamera vcam;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -47,6 +50,7 @@ public class PlayerController : MonoBehaviour
         // --- Cập nhật animation ---
         animator.SetBool("IsRunning", moveInput != 0);
         animator.SetBool("IsJumping", !isGrounded);
+
     }
 
     void FixedUpdate()
@@ -64,6 +68,49 @@ public class PlayerController : MonoBehaviour
         Vector3 localScale = transform.localScale;
         localScale.x *= -1;
         transform.localScale = localScale;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Obstacle"))
+        {
+            OnDeath();
+        }
+        else if (collision.gameObject.layer == LayerMask.NameToLayer("Coin"))
+        {
+
+            FindObjectOfType<AudioManager>().Play("coinCollected1");
+            UI.instance.UpdateCoinText();
+            Destroy(collision.gameObject);
+        }
+    }
+
+    private void OnDeath()
+    {
+        UI.instance.ShowGameOverPanel();
+        // Vô hiệu hóa điều khiển người chơi
+        this.enabled = false;
+
+        FindObjectOfType<AudioManager>().Play("onHit");
+        FindObjectOfType<AudioManager>().Play("GameOverTheme");
+        FindObjectOfType<AudioManager>().Stop("MainTheme");
+
+        if (vcam != null)
+        {
+            vcam.Follow = null;   // stop following player
+            vcam.LookAt = null;   // optional: stop looking at player
+        }
+
+        // Tạm dừng chuyển động
+        rb.linearVelocity = Vector2.zero;
+        // Vô hiệu hóa collider để tránh va chạm sau khi chết
+        Collider2D collider = GetComponent<Collider2D>();
+        if (collider != null)
+        {
+            collider.enabled = false;
+        }
+        // Thêm hiệu ứng vật lý (nếu cần)
+        rb.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
     }
 
     private void OnDrawGizmosSelected()
