@@ -55,6 +55,12 @@ public class Collectible : MonoBehaviour
             Debug.Log("Coin collected! Current score: " + GameManager.Instance.GetScore());
         }
 
+        // Cập nhật UI số coin
+        if (UI.instance != null)
+        {
+            UI.instance.UpdateCoinText();
+        }
+
         // VFX - Hiệu ứng khi nhặt coin
         if (pickupVFX != null)
             Instantiate(pickupVFX, transform.position, Quaternion.identity);

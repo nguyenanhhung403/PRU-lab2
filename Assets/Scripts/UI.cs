@@ -25,6 +25,7 @@ public class UI : MonoBehaviour
 
     public void RestartLevel()
     {
+        Time.timeScale = 1f;
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(sceneIndex);
     }
