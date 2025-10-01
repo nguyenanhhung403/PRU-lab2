@@ -76,13 +76,6 @@ public class PlayerController : MonoBehaviour
         {
             OnDeath();
         }
-        else if (collision.gameObject.layer == LayerMask.NameToLayer("Coin"))
-        {
-
-            FindObjectOfType<AudioManager>().Play("coinCollected1");
-            UI.instance.UpdateCoinText();
-            Destroy(collision.gameObject);
-        }
     }
 
     private void OnDeath()

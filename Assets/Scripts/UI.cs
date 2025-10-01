@@ -32,9 +32,10 @@ public class UI : MonoBehaviour
 
     public void ShowGameOverPanel() => gameOverPanel.SetActive(true);
 
-    public void UpdateCoinText()
+    public void UpdateCoinText(int coinValue)
     {
         coinCount++;
         coinText.text = coinCount.ToString();
     }
+
 }

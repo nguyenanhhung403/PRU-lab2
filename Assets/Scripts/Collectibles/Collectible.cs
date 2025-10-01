@@ -58,7 +58,7 @@ public class Collectible : MonoBehaviour
         // Cập nhật UI số coin
         if (UI.instance != null)
         {
-            UI.instance.UpdateCoinText();
+            //UI.instance.UpdateCoinText();
         }
 
         // VFX - Hiệu ứng khi nhặt coin
