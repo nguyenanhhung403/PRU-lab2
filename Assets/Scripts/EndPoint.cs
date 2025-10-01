@@ -5,7 +5,7 @@ public class EndPoint : MonoBehaviour
 {
 	[Header("Requirements")]
 	[SerializeField] private string playerTag = "Player";
-	[SerializeField] private int requiredCoins = 0;
+	[SerializeField] private int requiredCoins = 30;
 	[Tooltip("Freeze gameplay when showing end screen")] 
 	[SerializeField] private bool pauseOnEnd = true;
 
