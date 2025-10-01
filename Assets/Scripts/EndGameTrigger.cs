@@ -18,12 +18,22 @@ public class EndGameTrigger : MonoBehaviour
             // Lấy giá trị Coin_Value từ TextMeshPro
             int coinValue = int.Parse(coinValueText.text);
 
+            // Hiển thị giá trị Coin_Value trong Console
+            Debug.Log("Coin Value hiện tại: " + coinValue);
+
             // Kiểm tra nếu Coin_Value >= 30
             if (coinValue >= 30)
             {
+                Debug.Log("Điều kiện đạt đủ coin và chạm End (Idle) đã thỏa mãn. Chuyển sang màn hình kết thúc.");
                 // Chuyển sang màn hình kết thúc
                 SceneManager.LoadScene(endGameSceneName);
+            } else
+            {
+                Debug.LogWarning("Coin Value chưa đủ để kích hoạt End Game. Cần >= 30.");
             }
+        } else
+        {
+            Debug.LogWarning("Đối tượng chạm không phải là Player.");
         }
     }
 }
